@@ -46,8 +46,12 @@
         document.documentElement.style.setProperty('--nav-offset', `${offset}px`);
         scheduleUpdate();
     }
-    window.addEventListener('resize', updateNavOffset);
-    if ('ResizeObserver' in window) new ResizeObserver(updateNavOffset).observe(nav);
+    if ('ResizeObserver' in window) {
+        new ResizeObserver(updateNavOffset).observe(nav);
+        window.addEventListener('resize', scheduleUpdate);
+    } else {
+        window.addEventListener('resize', updateNavOffset);
+    }
     updateNavOffset();
     window.addEventListener('hashchange', expandLinkedGroup);
     document.querySelectorAll('details').forEach(group => group.addEventListener('toggle', scheduleUpdate));
