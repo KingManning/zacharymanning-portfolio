@@ -103,9 +103,27 @@ main > .profile-layout, main > section {
     width: var(--content-width);
     margin-inline: auto;
 }
-main > section {
-    padding-block: 0.5rem 1.5rem;
-    border-top: 1px solid #d4d4d4;
+main > section:not(.disclaimer-panel) {
+    padding-block: 1.5rem;
+    border-top: 1px solid #dce4df;
+}
+main > section > h2 {
+    margin-block: 0 1rem;
+}
+/* A quiet closing note, with the same outer alignment as the reading column. */
+.disclaimer-panel {
+    box-sizing: border-box;
+    margin-block-start: 0.5rem;
+    padding: 1.25rem;
+    border: 1px solid #dce4df;
+    border-radius: 0.375rem;
+    background: #f3f6f4;
+    color: #46534b;
+}
+.disclaimer-panel > h2 {
+    margin-block-end: 0.5rem;
+    font-size: 1.125rem;
+    color: #34443a;
 }
 #experience {
     box-sizing: border-box;
