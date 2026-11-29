@@ -266,7 +266,7 @@ footer .linkedin-link:link, footer .linkedin-link:visited {
 .linkedin-link:hover, .linkedin-link:focus-visible, .linkedin-link:active,
 footer .github-link:hover, footer .github-link:focus-visible, footer .github-link:active,
 footer .linkedin-link:hover, footer .linkedin-link:focus-visible, footer .linkedin-link:active {
-    color: #08783d;
+    color: #63e69a;
 }
 .github-link:focus-visible {
     outline: 2px solid currentColor;
