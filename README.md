@@ -48,6 +48,8 @@ The website is hosted on Cloudflare Pages, integrated directly with GitHub.
 Changes pushed to the `main` branch automatically trigger a production deployment.
 No custom GitHub Actions or deployment secrets are required.
 
+Social sharing metadata in `index.html` uses `https://zacharymanning.dev/` as the canonical URL and temporarily points to the blank portrait SVG. Before release, replace the on-page portrait and the `og:image` / `twitter:image` URLs with the real photo in JPEG or PNG format. Update the image MIME type, dimensions and alternative text to match. The SVG is a development placeholder, not a verified social preview image. The X/Twitter card uses the compact `summary` layout; use `summary_large_image` if a separate landscape share image is added later. Check the deployed preview after the final photo is available.
+
 ## License
 
 The source code is licensed under the [MIT License](LICENSE).
