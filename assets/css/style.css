@@ -1,174 +1,97 @@
-/* Default styles */
-h1 { 
-    display: block;
-    font-size: 2em;
-    margin-top: 0.67em;
-    margin-bottom: 0.67em;
-    margin-left: 0;
-    margin-right: 0;
+/* Base typography and links. */
+h1, h2, h3, h4, strong {
     font-weight: bold;
 }
 h2 {
-    display: block;
     font-size: 1.5em;
-    margin-top: 0.83em;
-    margin-bottom: 0.83em;
-    margin-left: 0;
-    margin-right: 0;
-    font-weight: bold;
+    margin-block: 0.83em;
 }
-h3 { 
-    display: block;
+h3 {
     font-size: 1.17em;
-    margin-top: 1em;
-    margin-bottom: 1em;
-    margin-left: 0;
-    margin-right: 0;
-    font-weight: bold;
+    margin-block: 1em;
 }
-h4 { 
-    display: block;
-    margin-top: 1.33em;
-    margin-bottom: 1.33em;
-    margin-left: 0;
-    margin-right: 0;
-    font-weight: bold;
-}
-h5 { 
-    display: block;
-    font-size: .83em;
-    margin-top: 1.67em;
-    margin-bottom: 1.67em;
-    margin-left: 0;
-    margin-right: 0;
-    font-weight: bold;
-}
-h6 { 
-    display: block;
-    font-size: .67em;
-    margin-top: 2.33em;
-    margin-bottom: 2.33em;
-    margin-left: 0;
-    margin-right: 0;
-    font-weight: bold;
-}
-strong {
-    font-weight: bold;
-}
-em {
-    font-style: italic;
+h4 {
+    margin-block: 1.33em;
 }
 img {
     max-width: 100%;
     height: auto;
 }
 a {
-  display: inline;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  cursor: pointer; /* Rendered as a hand icon when hovering over links with an href */
+    color: #08783d;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
 }
-a:link,
-a:visited,
-a:link:active,
-a:visited:active {
-  color: #08783d;
-}
+
 ul {
-  list-style-type: disc;
-  list-style-position: outside;
-  margin-block: 1em;
-  padding-inline-start: 40px;
-}
-
-ol {
-  list-style-type: decimal;
-  list-style-position: outside;
-  margin-block: 1em;
-  padding-inline-start: 40px;
-}
-
-li {
-  display: list-item;
+    list-style-type: disc;
+    list-style-position: outside;
+    margin-block: 1em;
+    padding-inline-start: 40px;
 }
 
 /* Content specific styles */
 a:hover,
 a:focus-visible {
     color: #63e69a;
+    text-decoration-thickness: 2px;
 }
 body {
     line-height: 1.5;
-    min-height: 100vh;      
-    min-height: 100dvh;     
+    min-height: 100vh; /* Fallback for browsers without dynamic viewport units. */
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
-    margin: 0;
 }
-.hero, .header-content, .footer-content {
+.header-content, .footer-content {
     width: calc(100% - 2 * clamp(1rem, 6vw, 100px));
-    max-width: 78rem;
+    max-width: 56rem;
     margin-inline: auto;
 }
-.hero {
-    width: 100%;
-    max-width: none;
-    margin-bottom: 25px;
-}
+
 header {
     box-sizing: border-box;
     width: 100%;
     border-bottom: 2px solid black;
 }
 .header-content {
-    max-width: 56rem;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     column-gap: 1rem;
     grid-template-areas: "topic name links";
     align-items: center;
 }
-.site-topic {
-    grid-area: topic;
-    margin: 0;
-    justify-self: start;
+.site-topic, .site-name {
     font-size: clamp(1.05rem, 2vw, 1.5rem);
     margin-block: 0.83em;
     font-weight: bold;
 }
+.site-topic {
+    grid-area: topic;
+    justify-self: start;
+}
 .site-name {
     grid-area: name;
-    margin: 0;
     justify-self: center;
-    font-size: clamp(1.05rem, 2vw, 1.5rem);
-    margin-top: 0.83em;
-    margin-bottom: 0.83em;
-    margin-left: 0;
-    margin-right: 0;
-    font-weight: bold;
 }
 main {
     --content-width: min(56rem, calc(100% - 2rem));
     position: relative;
     display: flow-root;
     padding-block-start: 2rem;
+    margin-block-end: 25px;
 }
-.profile {
+.about-section {
     min-width: 0;
     grid-column: 1;
     grid-row: 1;
 }
-.intro-layout {
-    margin-block-end: 0;
-}
-.intro-content {
+
+.profile-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) min(36%, 20rem);
     column-gap: 1.5rem;
     align-items: start;
-    max-width: 56rem;
-    margin-inline: auto;
-    line-height: 1.5;
 }
 main::before, main::after {
     content: "";
@@ -176,14 +99,13 @@ main::before, main::after {
     pointer-events: none;
 }
 /* Keep every content block on the same central track. */
-main > .intro-layout, main > section {
+main > .profile-layout, main > section {
     width: var(--content-width);
     margin-inline: auto;
 }
-main > section, .intro-content > section {
-    max-width: 56rem;
-    margin-inline: auto;
+main > section {
     padding-block: 0.5rem 1.5rem;
+    border-top: 1px solid #d4d4d4;
 }
 #experience {
     box-sizing: border-box;
@@ -191,8 +113,7 @@ main > section, .intro-content > section {
     grid-column: 1;
     grid-row: 2;
     min-width: 0;
-    line-height: 1.5;
-    padding-block-end: 0.75rem;
+    padding-block: 0.5rem 0.75rem;
 }
 #experience > ul:last-child {
     margin-block-end: 0.5rem;
@@ -200,18 +121,18 @@ main > section, .intro-content > section {
 section p + p {
     margin-block-start: 0.75rem;
 }
-section ul li + li {
+section ul:not(.technology-list) > li + li {
     margin-block-start: 0.5rem;
 }
-.assignments {
+.assignment-list {
     padding-inline-start: 1.5rem;
 }
-.assignments > li > ul {
+.assignment-list > li > ul {
     list-style-type: circle;
     margin-block: 0.4rem 0;
     padding-inline-start: 1.5rem;
 }
-section ul.assignments > li + li {
+section ul.assignment-list > li + li {
     margin-block-start: 1rem;
 }
 .portrait {
@@ -219,68 +140,53 @@ section ul.assignments > li + li {
     grid-row: 1 / span 2;
     width: 100%;
     max-width: 20rem;
-    margin: 0;
-    height: auto;
     aspect-ratio: 4 / 5;
     object-fit: cover;
     background: #f3f3f3;
 }
-.header-images {
+.social-links {
     grid-area: links;
     display: flex;
     align-items: center;
     gap: 1rem;
     justify-self: end;
 }
-.github-link, .linkedin-link {
+.social-link {
     min-width: 44px;
     min-height: 44px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
 }
-.github-link {
+.social-link--github {
     border-radius: 50%;
 }
-.github-link:link, .github-link:visited,
-.linkedin-link:link, .linkedin-link:visited {
-    color: #000;
+.social-link:any-link {
+    color: var(--social-link-color, #000);
 }
-.github-icon, .linkedin-icon {
+.social-icon {
     display: block;
     width: 30px;
     height: 30px;
     background-color: currentColor;
 }
-.github-icon {
+.social-icon--github {
     mask: url("../images/social-icons/GitHub_Invertocat_Black.svg") center / contain no-repeat;
 }
-.linkedin-icon {
+.social-icon--linkedin {
     mask: url("../images/social-icons/LinkedIn_InBug.svg") center / contain no-repeat;
 }
-footer .github-link:link, footer .github-link:visited,
-footer .linkedin-link:link, footer .linkedin-link:visited {
-    color: #fff;
-}
-.github-link:hover, .github-link:focus-visible, .github-link:active,
-.linkedin-link:hover, .linkedin-link:focus-visible, .linkedin-link:active,
-footer .github-link:hover, footer .github-link:focus-visible, footer .github-link:active,
-footer .linkedin-link:hover, footer .linkedin-link:focus-visible, footer .linkedin-link:active {
+.social-link:is(:hover, :focus-visible, :active) {
     color: #63e69a;
 }
-.github-link:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
-}
 footer {
-    position: static;
+    --social-link-color: #fff;
     margin-top: auto;
     padding: 1.5rem 0;
     background-color: black;
     color: white;
 }
 .footer-content {
-    max-width: 56rem;
     display: flex;
     align-items: center;
     gap: 1rem;
@@ -288,6 +194,182 @@ footer {
 .footer-content address {
     margin-left: auto;
     font-size: clamp(0.5rem, 3vw, 1rem);
+}
+
+/* Navigation and keyboard access. */
+:root {
+    --nav-offset: 5rem;
+}
+section[id], details[id], #main-content {
+    scroll-margin-top: var(--nav-offset);
+}
+a, summary {
+    -webkit-tap-highlight-color: #d6eadf;
+}
+a:focus-visible, summary:focus-visible, #main-content:focus-visible {
+    outline: 3px solid #005fcc;
+    outline-offset: 4px;
+}
+
+.skip-link {
+    position: fixed;
+    z-index: 10;
+    top: 0.75rem;
+    left: 1rem;
+    padding: 0.75rem 1rem;
+    background: white;
+    transform: translateY(-200%);
+}
+.skip-link:focus {
+    transform: translateY(0);
+}
+.section-nav {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: white;
+    border-bottom: 1px solid #d4d4d4;
+}
+.nav-content {
+    max-width: 56rem;
+    width: calc(100% - 2rem);
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+    padding-block: 0.35rem;
+}
+.nav-content a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 0.35rem 0.25rem;
+    border-bottom: 3px solid transparent;
+    text-decoration: none;
+    font-weight: bold;
+}
+.nav-content a[aria-current="location"] {
+    color: #63e69a;
+    text-decoration: underline;
+}
+footer a:focus-visible {
+    outline-color: #8fbbff;
+}
+
+/* Keep the project overview short, with details available on demand. */
+.featured-projects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-block: 1rem 2rem;
+}
+.project-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+    border: 1px solid #c6ccca;
+    border-top: 3px solid #08783d;
+    border-radius: 0.25rem;
+    background: #fafcfb;
+}
+.project-card h4 {
+    font-size: 1.25rem;
+    margin-block: 0.4rem;
+}
+.project-type, .project-tools, .section-hint {
+    color: #4a5550;
+}
+.project-type, .project-tools {
+    font-size: 0.9rem;
+}
+.project-card ul {
+    padding-left: 1.25rem;
+}
+.project-card > a {
+    margin-top: auto;
+    padding-block: 0.5rem;
+}
+.disclosure {
+    margin-block: 0.75rem;
+    border: 1px solid #c6ccca;
+    border-radius: 0.25rem;
+    padding-inline: 1rem;
+}
+.disclosure summary {
+    display: list-item;
+    cursor: pointer;
+    padding-block: 1rem;
+    list-style: disclosure-closed inside;
+}
+.disclosure[open] summary {
+    list-style-type: disclosure-open;
+    border-bottom: 1px solid #d4d4d4;
+}
+.disclosure summary h4 {
+    display: inline;
+    margin: 0;
+}
+.disclosure summary:hover {
+    color: #63e69a;
+}
+.certificate-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 40px;
+    max-width: 800px;
+    margin: 0 auto;
+    padding-block-end: 1.5rem;
+}
+
+.certificate {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    text-align: center;
+}
+
+.certificate img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+}
+
+/* Compact, wrapping lists keep the names readable alongside decorative icons. */
+.technology-section {
+    line-height: 2em;
+}
+.technology-section h3 {
+    margin-block: 1.5rem 0.75rem;
+}
+.technology-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    list-style: none;
+    padding: 0;
+    margin-block: 0.75rem 1.5rem;
+    justify-content: center;
+}
+
+.technology-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+}
+.technology-list img {
+    flex: 0 0 1.5rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    object-fit: contain;
+}
+/* The supplied OpenAI artwork includes generous internal clear space. */
+.technology-list .openai-icon {
+    object-fit: cover;
+    clip-path: inset(0);
+    transform: scale(1.8);
 }
 
 /* Reserve side artwork for wide layouts. Phones and tablets use the full
@@ -331,14 +413,18 @@ footer {
         gap: 0.5rem;
         padding-block: 1rem;
     }
-    .site-topic, .site-name, .header-images {
+    .site-topic, .site-name, .social-links {
         margin: 0;
         justify-self: center;
     }
     .header-content, .footer-content {
         width: calc(100% - 2rem);
     }
+    :root { --nav-offset: 8rem; }
+    .featured-projects { grid-template-columns: 1fr; }
+    .nav-content { column-gap: 0.75rem; }
 }
+
 @media print {
     main {
         --content-width: min(56rem, calc(100% - 2rem));
@@ -346,245 +432,15 @@ footer {
     main::before, main::after {
         display: none;
     }
-}
-#projects {
-    border-top: 1px solid #d4d4d4;
-}
-#education {
-    border-top: 1px solid #d4d4d4;
-}
-#outside-work {
-    border-top: 1px solid #d4d4d4;
-}
-#disclaimer {
-    border-top: 1px solid #d4d4d4;
-}
-#credentials {
-    border-top: 1px solid #d4d4d4;
-}
-
-/* Navigation and keyboard access. */
-:root {
-    --nav-offset: 5rem;
-}
-section[id], details[id], #main-content {
-    scroll-margin-top: var(--nav-offset);
-}
-a, summary {
-    -webkit-tap-highlight-color: #d6eadf;
-}
-a:focus-visible, summary:focus-visible, #main-content:focus-visible {
-    outline: 3px solid #005fcc;
-    outline-offset: 4px;
-}
-a:hover, a:focus-visible {
-    text-decoration-thickness: 2px;
-}
-.skip-link {
-    position: fixed;
-    z-index: 10;
-    top: 0.75rem;
-    left: 1rem;
-    padding: 0.75rem 1rem;
-    background: white;
-    transform: translateY(-200%);
-}
-.skip-link:focus {
-    transform: translateY(0);
-}
-.section-nav {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    background: white;
-    border-bottom: 1px solid #d4d4d4;
-}
-.nav-content {
-    max-width: 56rem;
-    width: calc(100% - 2rem);
-    margin-inline: auto;
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 1rem;
-    padding-block: 0.35rem;
-}
-.nav-content a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    box-sizing: border-box;
-    padding: 0.35rem 0.25rem;
-    border-bottom: 3px solid transparent;
-    text-decoration: none;
-    font-weight: bold;
-}
-.nav-content a[aria-current="location"] {
-    color: #63e69a;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-}
-footer a:focus-visible {
-    outline-color: #8fbbff;
-}
-footer .github-link:is(:hover, :focus-visible, :active),
-footer .linkedin-link:is(:hover, :focus-visible, :active) {
-    color: #63e69a;
-}
-/* Keep the project overview short, with details available on demand. */
-.featured-projects {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-    margin-block: 1rem 2rem;
-}
-.project-card {
-    display: flex;
-    flex-direction: column;
-    padding: 1.25rem;
-    border: 1px solid #c6ccca;
-    border-top: 3px solid #08783d;
-    border-radius: 0.25rem;
-    background: #fafcfb;
-}
-.project-card h4 {
-    font-size: 1.25rem;
-    margin-block: 0.4rem;
-}
-.project-type, .project-tools, .section-hint {
-    color: #4a5550;
-}
-.project-type, .project-tools {
-    font-size: 0.9rem;
-}
-.project-card ul {
-    padding-left: 1.25rem;
-    margin-block: 1rem;
-}
-.project-card > a {
-    margin-top: auto;
-    padding-block: 0.5rem;
-}
-.project-group {
-    margin-block: 0.75rem;
-    border: 1px solid #c6ccca;
-    border-radius: 0.25rem;
-    padding-inline: 1rem;
-}
-.project-group summary {
-    display: list-item;
-    cursor: pointer;
-    padding-block: 1rem;
-    list-style: disclosure-closed inside;
-}
-.project-group[open] summary {
-    list-style-type: disclosure-open;
-    border-bottom: 1px solid #d4d4d4;
-}
-.project-group summary h4 {
-    display: inline;
-    margin: 0;
-}
-.project-group summary:hover {
-    color: #63e69a;
-}
-.cert-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-    gap: 40px;
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.cert {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
-    text-align: center;
-}
-
-.cert img {
-    width: 120px;
-    height: 120px;
-    object-fit: contain;
-}
-.applied-skills {
-    margin-block: 0.75rem;
-    border: 1px solid #c6ccca;
-    border-radius: 0.25rem;
-    padding-inline: 1rem;
-}
-.applied-skills summary {
-    display: list-item;
-    cursor: pointer;
-    padding-block: 1rem;
-    list-style: disclosure-closed inside;
-}
-.applied-skills[open] summary {
-    list-style-type: disclosure-open;
-    border-bottom: 1px solid #d4d4d4;
-}
-.applied-skills summary h4 {
-    display: inline;
-    margin: 0;
-}
-.applied-skills summary:hover {
-    color: #08783d;
-    color: #63e69a;
-}
-
-@media (max-width: 42rem) {
-    :root { --nav-offset: 8rem; }
-    .featured-projects { grid-template-columns: 1fr; }
-    .nav-content { column-gap: 0.75rem; }
-}
-@media print {
     .section-nav, .skip-link { display: none; }
-    .project-group { break-inside: avoid; }
+    .disclosure { break-inside: avoid; }
 }
 
 @media (max-width: 30rem) {
-    .intro-content { display: flow-root; }
+    .profile-layout { display: flow-root; }
     .portrait {
         float: right;
         width: 40%;
         margin: 0 0 1rem 1rem;
     }
-}
-
-/* Compact, wrapping lists keep the names readable alongside decorative icons. */
-#languages {
-    border-top: 1px solid #d4d4d4;
-}
-#languages h3 {
-    margin-block: 1.5rem 0.75rem;
-}
-.language-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem 2rem;
-    list-style: none;
-    padding: 0;
-    margin-block: 0.75rem 1.5rem;
-    justify-content: center;
-}
-#languages .language-list li + li { margin-block-start: 0; }
-.language-list li {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    min-width: 0;
-}
-.language-list img {
-    flex: 0 0 1.5rem;
-    width: 1.5rem;
-    height: 1.5rem;
-    object-fit: contain;
-}
-/* The supplied OpenAI artwork includes generous internal clear space. */
-.language-list .openai-icon {
-    object-fit: cover;
-    object-position: center;
-    clip-path: inset(0);
-    transform: scale(1.8);
 }
