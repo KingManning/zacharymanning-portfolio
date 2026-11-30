@@ -1,6 +1,30 @@
 /* Base typography and links. */
-h1, h2, h3, h4, strong {
+body {
+    font-family: "Inter", sans-serif;
+}
+h1,
+h2,
+h3,
+h4,
+strong {
     font-weight: bold;
+}
+h1,
+h2,
+h3,
+h4,
+.site-topic,
+.site-name {
+    font-family: "Manrope", sans-serif;
+}
+#credentials {
+    font-family: "JetBrains Mono", monospace;
+}
+#credentials h1,
+#credentials h2,
+#credentials h3,
+#credentials h4 {
+    font-family: "Manrope", sans-serif;
 }
 h2 {
     font-size: 1.5em;
@@ -43,7 +67,8 @@ body {
     display: flex;
     flex-direction: column;
 }
-.header-content, .footer-content {
+.header-content,
+.footer-content {
     width: calc(100% - 2 * clamp(1rem, 6vw, 100px));
     max-width: 56rem;
     margin-inline: auto;
@@ -56,23 +81,34 @@ header {
 }
 .header-content {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
     column-gap: 1rem;
-    grid-template-areas: "topic name links";
+    grid-template-areas: "brand links";
     align-items: center;
+    padding-block: 1.25rem;
 }
-.site-topic, .site-name {
-    font-size: clamp(1.05rem, 2vw, 1.5rem);
-    margin-block: 0.83em;
+.site-brand,
+.site-topic,
+.site-name {
+    margin: 0;
+}
+.site-brand {
+    grid-area: brand;
+    justify-self: start;
+    display: flex;
+    flex-direction: column;
+}
+.site-name {
+    font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+    line-height: 1.15;
     font-weight: bold;
 }
 .site-topic {
-    grid-area: topic;
-    justify-self: start;
-}
-.site-name {
-    grid-area: name;
-    justify-self: center;
+    color: #626a67;
+    font-size: clamp(0.75rem, 1.2vw, 0.875rem);
+    line-height: 1.35;
+    font-weight: 600;
+    margin-top: 0.25rem;
 }
 main {
     --content-width: min(56rem, calc(100% - 2rem));
@@ -85,6 +121,11 @@ main {
     min-width: 0;
     grid-column: 1;
     grid-row: 1;
+    background-color: #f3f6f4;
+    border-radius: 0.25rem;
+    padding: 1rem;
+    border: 1px solid #c6ccca;
+    border-top: 3px solid #08783d;
 }
 
 .profile-layout {
@@ -93,13 +134,15 @@ main {
     column-gap: 1.5rem;
     align-items: start;
 }
-main::before, main::after {
+main::before,
+main::after {
     content: "";
     display: none;
     pointer-events: none;
 }
 /* Keep every content block on the same central track. */
-main > .profile-layout, main > section {
+main > .profile-layout,
+main > section {
     width: var(--content-width);
     margin-inline: auto;
 }
@@ -109,6 +152,9 @@ main > section:not(.disclaimer-panel) {
 }
 main > section > h2 {
     margin-block: 0 1rem;
+}
+#credentials {
+    border-top: 0px;
 }
 /* A quiet closing note, with the same outer alignment as the reading column. */
 .disclaimer-panel {
@@ -195,7 +241,8 @@ section ul.assignment-list > li + li {
     mask: url("../images/social-icons/LinkedIn_InBug.svg") center / contain no-repeat;
 }
 .social-link:is(:hover, :focus-visible, :active) {
-    color: #63e69a;
+    outline: 2px solid #63e69a;
+    outline-offset: 3px;
 }
 footer {
     --social-link-color: #fff;
@@ -218,13 +265,18 @@ footer {
 :root {
     --nav-offset: 5rem;
 }
-section[id], details[id], #main-content {
+section[id],
+details[id],
+#main-content {
     scroll-margin-top: var(--nav-offset);
 }
-a, summary {
+a,
+summary {
     -webkit-tap-highlight-color: #d6eadf;
 }
-a:focus-visible, summary:focus-visible, #main-content:focus-visible {
+a:focus-visible,
+summary:focus-visible,
+#main-content:focus-visible {
     outline: 3px solid #005fcc;
     outline-offset: 4px;
 }
@@ -295,10 +347,13 @@ footer a:focus-visible {
     font-size: 1.25rem;
     margin-block: 0.4rem;
 }
-.project-type, .project-tools, .section-hint {
+.project-type,
+.project-tools,
+.section-hint {
     color: #4a5550;
 }
-.project-type, .project-tools {
+.project-type,
+.project-tools {
     font-size: 0.9rem;
 }
 .project-card ul {
@@ -364,14 +419,15 @@ footer a:focus-visible {
 .technology-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem 2rem;
+    gap: 1rem;
     list-style: none;
     padding: 0;
     margin-block: 0.75rem 1.5rem;
-    justify-content: center;
+    justify-content: left;
 }
 
-.technology-list li {
+.technology-list li,
+.technology-link {
     display: flex;
     align-items: center;
     gap: 0.625rem;
@@ -383,11 +439,64 @@ footer a:focus-visible {
     height: 1.5rem;
     object-fit: contain;
 }
-/* The supplied OpenAI artwork includes generous internal clear space. */
+/* Preserve the supplied OpenAI artwork and its internal clear space. */
 .technology-list .openai-icon {
-    object-fit: cover;
-    clip-path: inset(0);
-    transform: scale(1.8);
+    flex-basis: 2.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+}
+.trademark-icon {
+    position: relative;
+    display: inline-flex;
+    padding-inline-end: 0.4rem;
+}
+.trademark-symbol {
+    position: absolute;
+    top: -0.35rem;
+    right: 0;
+    font-size: 0.625rem;
+    line-height: 1;
+}
+.chip {
+    border-radius: calc(infinity * 1px);
+    padding: 2px 10px 2px 10px;
+    border: 1px solid black;
+}
+.row {
+    display: flex;
+    justify-content: space-between;
+}
+#languages-disclaimer {
+    font-size: 75%;
+    color: gray;
+}
+#workflow {
+    background-color: #f3f6f4;
+    border-radius: 0.25rem;
+    padding: 1rem;
+    border: 1px solid #c6ccca;
+    border-top: 3px solid #08783d;
+}
+/* The credits page uses the same reading width without decorative gutters. */
+.document-header,
+main.document-content {
+    --content-width: min(56rem, calc(100% - 2rem));
+}
+.document-header {
+    width: var(--content-width);
+    margin-inline: auto;
+    padding-block: 1.5rem;
+}
+.document-header h1 {
+    font-size: 2rem;
+    margin-block-start: 0.5rem;
+}
+main.document-content::before,
+main.document-content::after {
+    display: none;
+}
+.document-content a {
+    overflow-wrap: anywhere;
 }
 
 /* Reserve side artwork for wide layouts. Phones and tablets use the full
@@ -397,7 +506,8 @@ footer a:focus-visible {
         --content-width: min(56rem, calc(100% - 18rem));
         --artwork-gap: clamp(1rem, 2vw, 3rem);
     }
-    main::before, main::after {
+    main::before,
+    main::after {
         display: block;
         position: absolute;
         top: 0;
@@ -422,40 +532,64 @@ footer a:focus-visible {
         background-image: url("../images/ai-motifs.svg?v=20261123-formulas-v2");
     }
 }
+#outside-work {
+    border-bottom: 1px solid #dce4df;
+    margin-bottom: 15px;
+}
 
 @media (max-width: 42rem) {
     .header-content {
         grid-template-columns: 1fr;
-        grid-template-areas: "topic" "name" "links";
+        grid-template-areas: "brand" "links";
         justify-items: center;
         gap: 0.5rem;
         padding-block: 1rem;
     }
-    .site-topic, .site-name, .social-links {
+    .site-topic,
+    .site-name,
+    .site-brand,
+    .social-links {
         margin: 0;
         justify-self: center;
+        align-items: center;
+        text-align: center;
     }
-    .header-content, .footer-content {
+    .header-content,
+    .footer-content {
         width: calc(100% - 2rem);
     }
-    :root { --nav-offset: 8rem; }
-    .featured-projects { grid-template-columns: 1fr; }
-    .nav-content { column-gap: 0.75rem; }
+    :root {
+        --nav-offset: 8rem;
+    }
+    .featured-projects {
+        grid-template-columns: 1fr;
+    }
+    .nav-content {
+        column-gap: 0.75rem;
+    }
 }
 
 @media print {
     main {
         --content-width: min(56rem, calc(100% - 2rem));
     }
-    main::before, main::after {
+    main::before,
+    main::after {
         display: none;
     }
-    .section-nav, .skip-link { display: none; }
-    .disclosure { break-inside: avoid; }
+    .section-nav,
+    .skip-link {
+        display: none;
+    }
+    .disclosure {
+        break-inside: avoid;
+    }
 }
 
 @media (max-width: 30rem) {
-    .profile-layout { display: flow-root; }
+    .profile-layout {
+        display: flow-root;
+    }
     .portrait {
         float: right;
         width: 40%;
