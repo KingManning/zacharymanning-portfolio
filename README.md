@@ -60,15 +60,12 @@ Personal content, photographs, branding, and other non-code assets are excluded 
 
 © 2026 Zachary Manning. All rights reserved for personal content.
 
-Additional language icons in `assets/images/languages/` are from [Devicon](https://github.com/devicons/devicon), with its MIT licence included in that folder.
+## Asset credits and credentials
 
-Tool icon sources (retrieved 28 November 2026):
+- [Asset credits page](asset-credits.html): public acknowledgements and licence links, linked from the portfolio disclaimer.
+- [Asset register](ASSET_CREDITS.md): file mapping, original sources, usage terms, changes made after the licence review, and remaining qualifications.
+- [Credential records](CREDENTIALS.md): official verification links and badge artwork notes.
 
-- `tools/git.svg`: [official Git logomark](https://git-scm.com/community/logos), by Jason Long, licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Artwork unchanged.
-- `tools/vs code.svg`: `vscode.svg` from the [official VS Code icon download](https://code.visualstudio.com/assets/branding/visual-studio-code-icons.zip); see [Microsoft's usage guidelines](https://code.visualstudio.com/brand).
-- `tools/github.svg`: reused the existing GitHub Invertocat asset from `social-icons/GitHub_Invertocat_Black.svg`; see [GitHub's brand resources](https://brand.github.com/).
-- `ai-tools/github copilot.svg`: [GitHub's Octicons Copilot icon](https://github.com/primer/octicons/blob/main/icons/copilot-24.svg), with its MIT licence in `ai-tools/octicons-LICENSE`.
-- `ai-tools/claude.svg`: Claude symbol supplied as SVG in [Anthropic's documentation](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-button#logo-file). Artwork unchanged; represents Claude in the Claude Code entry.
-- `ai-tools/chatgpt codex.svg`: reused the existing `OAI_OpenAI-Blossom_Black.svg` artwork. This is the OpenAI blossom, not a separate Codex product logo.
+Devicon and Octicons licence notices are included alongside their assets. The original SQL database icon is also covered by the repository’s MIT licence; other non-code assets remain excluded unless separately stated. Brand marks and credential badges remain subject to their owners’ terms.
 
-Paths above are relative to `assets/images/`. Brand marks belong to their respective owners and are not covered by this repository's MIT licence.
+The site is currently described as a personal, non-commercial portfolio. This describes its current purpose, not registered charity status or an exemption from intellectual-property rules. Revisit that wording if its purpose changes.
