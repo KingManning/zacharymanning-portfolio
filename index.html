@@ -53,10 +53,10 @@
             name="twitter:image:alt"
             content="Blank placeholder for Zachary Manning’s professional photo"
         />
-
+        <script src="./assets/js/theme.js"></script>
         <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
         <link rel="stylesheet" type="text/css" href="./assets/css/reset.css" />
-        <link rel="stylesheet" type="text/css" href="./assets/css/style.css?v=20261130-header" />
+        <link rel="stylesheet" type="text/css" href="./assets/css/style.css?v=20261130-workflow-static" />
         <script src="./assets/js/navigation.js" defer></script>
     </head>
     <body>
@@ -67,23 +67,41 @@
                     <h1 class="site-name">Zachary Manning</h1>
                     <p class="site-topic">Technology Portfolio</p>
                 </div>
-                <div class="social-links">
-                    <a
-                        class="social-link social-link--github"
-                        rel="me"
-                        href="https://github.com/KingManning"
-                        aria-label="GitHub"
+                <div class="header-actions">
+                    <button
+                        type="button"
+                        class="header-action theme-toggle"
+                        aria-label="Switch Colour theme"
+                        onclick="toggleTheme()"
                     >
-                        <span class="social-icon social-icon--github" aria-hidden="true"></span>
-                    </a>
-                    <a
-                        class="social-link"
-                        rel="me"
-                        href="https://www.linkedin.com/in/zachary-manning-64b93733a/"
-                        aria-label="LinkedIn"
-                    >
-                        <span class="social-icon social-icon--linkedin" aria-hidden="true"></span>
-                    </a>
+                        <img
+                            class="sun-icon"
+                            src="./assets/images/theme-icons/sun.svg"
+                            alt="Theme toggle"
+                        />
+                        <img class="moon-icon" src="./assets/images/theme-icons/moon.svg" alt="" />
+                    </button>
+                    <div class="social-links">
+                        <a
+                            class="header-action social-link social-link--github"
+                            rel="me"
+                            href="https://github.com/KingManning"
+                            aria-label="GitHub"
+                        >
+                            <span class="social-icon social-icon--github" aria-hidden="true"></span>
+                        </a>
+                        <a
+                            class="header-action social-link"
+                            rel="me"
+                            href="https://www.linkedin.com/in/zachary-manning-64b93733a/"
+                            aria-label="LinkedIn"
+                        >
+                            <span
+                                class="social-icon social-icon--linkedin"
+                                aria-hidden="true"
+                            ></span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </header>
@@ -591,6 +609,7 @@
                                 width="24"
                                 height="24"
                                 loading="lazy"
+                                class="invert-in-dark"
                             />
                             <span>GitHub</span>
                         </a>
@@ -622,18 +641,35 @@
                 <ul class="technology-list" role="list">
                     <li class="chip">
                         <img
-                            src="./assets/images/ai-tools/chatgpt%20codex.svg"
+                            class="theme-image--light openai-icon"
+                            src="./assets/images/ai-tools/chatgpt%20codex_black.svg"
                             alt=""
                             width="24"
                             height="24"
                             loading="lazy"
-                            class="openai-icon"
+                        />
+                        <img
+                            class="theme-image--dark openai-icon"
+                            src="./assets/images/ai-tools/chatgpt%20codex_white.svg"
+                            alt=""
+                            width="24"
+                            height="24"
+                            loading="lazy"
                         />
                         <span>ChatGPT Codex</span>
                     </li>
                     <li class="chip">
                         <img
-                            src="./assets/images/ai-tools/github%20copilot.svg"
+                            class="theme-image--light"
+                            src="./assets/images/ai-tools/github%20copilot_black.svg"
+                            alt=""
+                            width="24"
+                            height="24"
+                            loading="lazy"
+                        />
+                        <img
+                            class="theme-image--dark"
+                            src="./assets/images/ai-tools/github%20copilot_white.svg"
                             alt=""
                             width="24"
                             height="24"
@@ -805,22 +841,24 @@
         </main>
         <footer>
             <div class="footer-content">
-                <a
-                    class="social-link social-link--github"
-                    rel="me"
-                    href="https://github.com/KingManning"
-                    aria-label="GitHub"
-                >
-                    <span class="social-icon social-icon--github" aria-hidden="true"></span>
-                </a>
-                <a
-                    class="social-link"
-                    rel="me"
-                    href="https://www.linkedin.com/in/zachary-manning-64b93733a/"
-                    aria-label="LinkedIn"
-                >
-                    <span class="social-icon social-icon--linkedin" aria-hidden="true"></span>
-                </a>
+                <div class="footer-social-links">
+                    <a
+                        class="social-link social-link--github"
+                        rel="me"
+                        href="https://github.com/KingManning"
+                        aria-label="GitHub"
+                    >
+                        <span class="social-icon social-icon--github" aria-hidden="true"></span>
+                    </a>
+                    <a
+                        class="social-link"
+                        rel="me"
+                        href="https://www.linkedin.com/in/zachary-manning-64b93733a/"
+                        aria-label="LinkedIn"
+                    >
+                        <span class="social-icon social-icon--linkedin" aria-hidden="true"></span>
+                    </a>
+                </div>
                 <address>&copy; 2026 Zachary Manning</address>
             </div>
         </footer>
