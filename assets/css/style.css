@@ -1,6 +1,35 @@
+:root {
+    color-scheme: light;
+    --color-background: #fff;
+    --color-card-background: #fff;
+    --color-panel-background: #f3f6f4;
+    --color-header-background: #fff;
+    --color-footer-background: #000;
+    --color-footer-text: #fff;
+    --color-text: #000;
+    --color-border: #000;
+    --color-border-accent: #08783d;
+    --color-disclaimer-text: #46534b;
+    --theme-icon-filter: none;
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-background: #242424;
+    --color-card-background: #383838;
+    --color-panel-background: #383838;
+    --color-header-background: #000;
+    --color-text: #fff;
+    --color-border: #fff;
+    --color-border-accent: #08783d;
+    --color-disclaimer-text: #fff;
+    --theme-icon-filter: invert(1);
+}
+
 /* Base typography and links. */
 body {
     font-family: "Inter", sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
 }
 h1,
 h2,
@@ -77,7 +106,8 @@ body {
 header {
     box-sizing: border-box;
     width: 100%;
-    border-bottom: 2px solid black;
+    background-color: var(--color-header-background);
+    border-bottom: 2px solid var(--color-border);
 }
 .header-content {
     display: grid;
@@ -121,11 +151,11 @@ main {
     min-width: 0;
     grid-column: 1;
     grid-row: 1;
-    background-color: #f3f6f4;
+    background-color: var(--color-card-background);
     border-radius: 0.25rem;
     padding: 1rem;
-    border: 1px solid #c6ccca;
-    border-top: 3px solid #08783d;
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-border-accent);
 }
 
 .profile-layout {
@@ -161,15 +191,16 @@ main > section > h2 {
     box-sizing: border-box;
     margin-block-start: 0.5rem;
     padding: 1.25rem;
-    border: 1px solid #dce4df;
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-border-accent);
     border-radius: 0.375rem;
-    background: #f3f6f4;
-    color: #46534b;
+    background: var(--color-panel-background);
+    color: var(--color-disclaimer-text);
 }
 .disclaimer-panel > h2 {
     margin-block-end: 0.5rem;
     font-size: 1.125rem;
-    color: #34443a;
+    color: var(--color-text);
 }
 #experience {
     box-sizing: border-box;
@@ -206,15 +237,26 @@ section ul.assignment-list > li + li {
     max-width: 20rem;
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    background: #f3f3f3;
+    background: var(--color-background);
 }
-.social-links {
+.header-actions {
     grid-area: links;
     display: flex;
     align-items: center;
     gap: 1rem;
     justify-self: end;
 }
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.footer-social-links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.header-action,
 .social-link {
     min-width: 44px;
     min-height: 44px;
@@ -222,11 +264,34 @@ section ul.assignment-list > li + li {
     align-items: center;
     justify-content: center;
 }
+.header-action button:is(:hover, :focus-visible, :active) {
+    padding-top: solid #63e69a 2px;
+}
+/* Light mode */
+.theme-toggle .sun-icon {
+    display: none;
+}
+
+.theme-toggle .moon-icon {
+    display: block;
+}
+
+/* Dark mode */
+:root[data-theme="dark"] .theme-toggle .sun-icon {
+    display: block;
+}
+
+:root[data-theme="dark"] .theme-toggle .moon-icon {
+    display: none;
+}
 .social-link--github {
     border-radius: 50%;
 }
 .social-link:any-link {
-    color: var(--social-link-color, #000);
+    color: var(--color-text);
+}
+footer .social-link:any-link {
+    color: var(--color-footer-text);
 }
 .social-icon {
     display: block;
@@ -240,16 +305,46 @@ section ul.assignment-list > li + li {
 .social-icon--linkedin {
     mask: url("../images/social-icons/LinkedIn_InBug.svg") center / contain no-repeat;
 }
-.social-link:is(:hover, :focus-visible, :active) {
-    outline: 2px solid #63e69a;
-    outline-offset: 3px;
+:root[data-theme="dark"] .social-icon--github {
+    mask-image: url("../images/social-icons/GitHub_Invertocat_White.svg");
+}
+:root[data-theme="dark"] .social-icon--linkedin {
+    mask-image: url("../images/social-icons/LinkedIn_InBug_White.svg");
+}
+.header-action,
+footer .social-link {
+    position: relative;
+}
+.header-action::after,
+footer .social-link::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #63e69a;
+    opacity: 0;
+}
+.header-action:is(:hover, :focus-visible, :active)::after,
+footer .social-link:is(:hover, :focus-visible, :active)::after {
+    opacity: 1;
+}
+.theme-toggle {
+    background-color: var(--color-header-background);
+    border: 0px;
+}
+.theme-toggle img {
+    width: 30px;
+    height: 30px;
+    filter: var(--theme-icon-filter);
 }
 footer {
-    --social-link-color: #fff;
     margin-top: auto;
     padding: 1.5rem 0;
-    background-color: black;
-    color: white;
+    background-color: var(--color-footer-background);
+    border-top: var(--color-footer-text) 1px solid;
+    color: var(--color-footer-text);
 }
 .footer-content {
     display: flex;
@@ -287,7 +382,7 @@ summary:focus-visible,
     top: 0.75rem;
     left: 1rem;
     padding: 0.75rem 1rem;
-    background: white;
+    background: var(--color-background);
     transform: translateY(-200%);
 }
 .skip-link:focus {
@@ -297,8 +392,8 @@ summary:focus-visible,
     position: sticky;
     top: 0;
     z-index: 5;
-    background: white;
-    border-bottom: 1px solid #d4d4d4;
+    background: var(--color-header-background);
+    border-bottom: 1px solid var(--color-border);
 }
 .nav-content {
     max-width: 56rem;
@@ -338,10 +433,10 @@ footer a:focus-visible {
     display: flex;
     flex-direction: column;
     padding: 1.25rem;
-    border: 1px solid #c6ccca;
-    border-top: 3px solid #08783d;
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-border-accent);
     border-radius: 0.25rem;
-    background: #fafcfb;
+    background: var(--color-background);
 }
 .project-card h4 {
     font-size: 1.25rem;
@@ -350,7 +445,7 @@ footer a:focus-visible {
 .project-type,
 .project-tools,
 .section-hint {
-    color: #4a5550;
+    color: var(--color-text);
 }
 .project-type,
 .project-tools {
@@ -365,7 +460,7 @@ footer a:focus-visible {
 }
 .disclosure {
     margin-block: 0.75rem;
-    border: 1px solid #c6ccca;
+    border: 1px solid var(--color-border);
     border-radius: 0.25rem;
     padding-inline: 1rem;
 }
@@ -377,7 +472,7 @@ footer a:focus-visible {
 }
 .disclosure[open] summary {
     list-style-type: disclosure-open;
-    border-bottom: 1px solid #d4d4d4;
+    border-bottom: 1px solid var(--color-border);
 }
 .disclosure summary h4 {
     display: inline;
@@ -439,6 +534,18 @@ footer a:focus-visible {
     height: 1.5rem;
     object-fit: contain;
 }
+.technology-list .theme-image--dark {
+    display: none;
+}
+:root[data-theme="dark"] .technology-list .theme-image--light {
+    display: none;
+}
+:root[data-theme="dark"] .technology-list .theme-image--dark {
+    display: block;
+}
+:root[data-theme="dark"] .technology-list .invert-in-dark {
+    filter: invert(1);
+}
 /* Preserve the supplied OpenAI artwork and its internal clear space. */
 .technology-list .openai-icon {
     flex-basis: 2.5rem;
@@ -460,7 +567,8 @@ footer a:focus-visible {
 .chip {
     border-radius: calc(infinity * 1px);
     padding: 2px 10px 2px 10px;
-    border: 1px solid black;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-card-background);
 }
 .row {
     display: flex;
@@ -476,6 +584,7 @@ footer a:focus-visible {
     padding: 1rem;
     border: 1px solid #c6ccca;
     border-top: 3px solid #08783d;
+    color: #000;
 }
 /* The credits page uses the same reading width without decorative gutters. */
 .document-header,
@@ -522,13 +631,13 @@ main.document-content::after {
     main::before {
         left: 1rem;
         padding-right: 0.75rem;
-        border-right: 1px solid #e0e3e6;
+        border-right: 1px solid var(--color-border);
         background-image: url("../images/computing-motifs.svg?v=20261123-formulas-v2");
     }
     main::after {
         right: 1rem;
         padding-left: 0.75rem;
-        border-left: 1px solid #e0e3e6;
+        border-left: 1px solid var(--color-border);
         background-image: url("../images/ai-motifs.svg?v=20261123-formulas-v2");
     }
 }
@@ -548,7 +657,7 @@ main.document-content::after {
     .site-topic,
     .site-name,
     .site-brand,
-    .social-links {
+    .header-actions {
         margin: 0;
         justify-self: center;
         align-items: center;
