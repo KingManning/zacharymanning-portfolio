@@ -54,6 +54,12 @@ The OpenAI blossom, OpenAI, ChatGPT and Codex marks belong to OpenAI. The blosso
 
 [Brand guidelines and usage terms](https://openai.com/brand/)
 
+## Lucide theme icons
+
+The sun and moon SVGs used by the theme toggle are Lucide icons. The moon icon is derived from the Feather project. The applicable MIT and ISC licence notices are included with the icons.
+
+[Lucide source](https://github.com/lucide-icons/lucide) · [Licence](./assets/images/theme-icons/LUCIDE-LICENSE)
+
 ## Credential badges
 
 The Microsoft Certified Fundamentals and GitHub Foundations badge artwork belongs to its respective issuer. The badges accompany my credentials and links to their verification records; they do not imply sponsorship. These images are excluded from this site’s MIT licence.
@@ -82,6 +88,7 @@ Paths are relative to `assets/images/`.
 | `social-icons/LinkedIn_InBug.svg` | LinkedIn [in] mark; brand terms. Existing download provenance was not recorded. Black and white rendering only. |
 | `ai-tools/github copilot.svg` | GitHub Octicons `copilot-24.svg`; notice in `ai-tools/octicons-LICENSE`. |
 | `ai-tools/chatgpt codex.svg` | Existing `OAI_OpenAI-Blossom_Black.svg`, renamed without artwork edits; OpenAI brand terms. |
+| `theme-icons/sun.svg`, `theme-icons/moon.svg` | Lucide icons; the moon icon is derived from Feather. Licence notices in `theme-icons/LUCIDE-LICENSE`. |
 | `certificates/microsoft-certified-fundamentals-badge.svg`, `certificates/github-foundations.svg` | Issuer-controlled artwork; see credential register and qualification below. |
 | `ai-motifs.svg`, `computing-motifs.svg`, `portrait-placeholder.svg`, plus root `favicon.svg` | Created for this site; excluded from the source-code licence unless separately stated. |
 

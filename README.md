@@ -26,7 +26,8 @@ It is intentionally designed to be lightweight, fast, and accessible.
 │   │   └── style.css
 │   ├── images/
 │   └── js/
-│       └── navigation.js - Progressive navigation enhancements
+│       ├── navigation.js - Progressive navigation enhancements
+│       └── theme.js      - Colour theme selection
 ├── favicon.svg
 ├── .gitignore
 ├── .gitattributes
@@ -66,6 +67,6 @@ Personal content, photographs, branding, and other non-code assets are excluded 
 - [Asset register](ASSET_CREDITS.md): file mapping, original sources, usage terms, changes made after the licence review, and remaining qualifications.
 - [Credential records](CREDENTIALS.md): official verification links and badge artwork notes.
 
-Devicon and Octicons licence notices are included alongside their assets. The original SQL database icon is also covered by the repository’s MIT licence; other non-code assets remain excluded unless separately stated. Brand marks and credential badges remain subject to their owners’ terms.
+Lucide, Devicon and Octicons licence notices are included alongside their assets. The original SQL database icon is also covered by the repository’s MIT licence; other non-code assets remain excluded unless separately stated. Brand marks and credential badges remain subject to their owners’ terms.
 
 The site is currently described as a personal, non-commercial portfolio. This describes its current purpose, not registered charity status or an exemption from intellectual-property rules. Revisit that wording if its purpose changes.

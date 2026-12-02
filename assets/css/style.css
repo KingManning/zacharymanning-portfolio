@@ -269,20 +269,20 @@ section ul.assignment-list > li + li {
 }
 /* Light mode */
 .theme-toggle .sun-icon {
-    display: none;
+    display: block;
 }
 
 .theme-toggle .moon-icon {
-    display: block;
+    display: none;
 }
 
 /* Dark mode */
 :root[data-theme="dark"] .theme-toggle .sun-icon {
-    display: block;
+    display: none;
 }
 
 :root[data-theme="dark"] .theme-toggle .moon-icon {
-    display: none;
+    display: block;
 }
 .social-link--github {
     border-radius: 50%;
