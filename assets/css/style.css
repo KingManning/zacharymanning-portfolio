@@ -744,7 +744,7 @@ main.document-content::after {
         width: 28px;
         height: 20px;
         cursor: pointer;
-        padding: 5px;
+        padding: 12px 8px;
     }
     .hamburger span {
         display: block;
@@ -752,19 +752,26 @@ main.document-content::after {
         width: 100%;
         background-color: var(--color-border);
         border-radius: 2px;
-        position: sticky;
     }
 
     .nav-content {
+        box-sizing: border-box;
         display: none;
         flex-direction: column;
+        gap: 0;
         position: absolute;
         top: 100%;
         left: 0;
         width: 100%;
+        max-width: none;
         background-color: var(--color-background);
-        padding: 0.5rem;
-        border-bottom: solid black 1px;
+        padding: 0.25rem 0.5rem;
+        border-bottom: 1px solid var(--color-border);
+    }
+    .nav-content a {
+        min-height: 36px;
+        padding-block: 0.25rem;
+        border-bottom: 0;
     }
     .menu-toggle:checked ~ .nav-content {
         display: flex;
