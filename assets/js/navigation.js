@@ -1,6 +1,7 @@
 // Native links and disclosures work without JavaScript; this adds navigation feedback.
 (() => {
     const nav = document.querySelector('.section-nav');
+    const menuToggle = nav.querySelector('#menu-toggle');
     const links = [...nav.querySelectorAll('a[href^="#"]')];
     const sections = links.map(link => document.querySelector(link.hash));
     let scheduled = false;
@@ -37,6 +38,13 @@
     document.querySelectorAll('[data-expand]').forEach(link => {
         link.addEventListener('click', () => {
             document.getElementById(link.dataset.expand).open = true;
+        });
+    });
+    links.forEach(link => {
+        link.addEventListener('click', () => {
+            // Close the dropdown before the native anchor jump; keep its sticky control visible.
+            menuToggle.checked = false;
+            updateNavOffset();
         });
     });
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
