@@ -478,7 +478,7 @@
                 <div class="row">
                     <span>Studied or used in projects.</span>
                     <span id="languages-disclaimer"
-                        >*Intentionally designed to meet legal requirements.</span
+                        ><a href="./asset-credits.html">Asset credits &amp; licences</a></span
                     >
                 </div>
                 <h3>Programming &amp; scripting</h3>
@@ -641,10 +641,13 @@
                         </a>
                     </li>
                     <li class="chip">
-                        <span>Docker</span>
+                        <a class="technology-link" href="https://www.docker.com/">Docker®</a>
                     </li>
                     <li class="chip">
-                        <span>Jira</span>
+                        <a class="technology-link technology-link--jira" href="https://www.atlassian.com/software/jira">
+                            <img src="./assets/images/tools/jira.svg" alt="" width="24" height="24" loading="lazy" />
+                            <span>Jira</span>
+                        </a>
                     </li>
                 </ul>
                 <h3>AI coding tools</h3>
@@ -691,10 +694,15 @@
                         <span>Claude Code</span>
                     </li>
                 </ul>
-                <h3>Architectural Drawing Tools</h3>
-                <ul class="technology-list">
-                    <li class="chip">Drawio</li>
-                    <li class="chip">Mermaid JS</li>
+                <h3>Diagramming tools</h3>
+                <ul class="technology-list" role="list">
+                    <li class="chip"><a class="technology-link" href="https://www.drawio.com/">draw.io</a></li>
+                    <li class="chip">
+                        <a class="technology-link" href="https://mermaid.js.org/">
+                            <img src="./assets/images/tools/mermaid.svg" alt="" width="24" height="24" loading="lazy" />
+                            <span>Mermaid JS</span>
+                        </a>
+                    </li>
                 </ul>
             </section>
             <section id="workflow">
@@ -880,7 +888,7 @@
             </div>
         </footer>
         <script type="module">
-            import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs";
+            import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs";
 
             mermaid.initialize({
                 startOnLoad: true,
