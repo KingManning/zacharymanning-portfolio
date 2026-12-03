@@ -315,6 +315,7 @@ footer .social-link:is(:hover, :focus-visible, :active)::after {
 .theme-toggle {
     background-color: var(--color-header-background);
     border: 0;
+    cursor: pointer;
 }
 .theme-toggle img {
     width: 30px;
