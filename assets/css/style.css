@@ -729,14 +729,21 @@ main.document-content::after {
     }
 }
 
-@media (max-width: 30rem) {
+@media (width < 480px) {
     .profile-layout {
-        display: flow-root;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 1.5rem;
     }
     .portrait {
-        float: right;
-        width: 40%;
-        margin: 0 0 1rem 1rem;
+        grid-column: 1;
+        grid-row: auto;
+        justify-self: center;
+        max-width: 100%;
+        height: auto;
+    }
+    .about-section,
+    #experience {
+        grid-row: auto;
     }
 }
 
