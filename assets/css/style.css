@@ -157,6 +157,9 @@ main {
     border: 1px solid var(--color-border);
     border-top: 3px solid var(--color-border-accent);
 }
+.about-section > h2 {
+    margin-block: 0 1rem;
+}
 
 .profile-layout {
     display: grid;
@@ -729,6 +732,25 @@ main.document-content::after {
     }
     .disclosure {
         break-inside: avoid;
+    }
+}
+
+@media (min-width: 760px) {
+    .about-section {
+        /* Accommodate the portrait's natural height without stretching the photo. */
+        align-self: stretch;
+    }
+    .portrait {
+        grid-row: 1;
+    }
+    #experience {
+        grid-column: 1 / -1;
+        margin-block-start: 1.5rem;
+        padding-block: 1.5rem;
+        border-top: 1px solid #dce4df;
+    }
+    #experience > h2 {
+        margin-block: 0 1rem;
     }
 }
 
