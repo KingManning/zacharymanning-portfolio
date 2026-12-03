@@ -67,6 +67,6 @@ Personal content, photographs, branding, and other non-code assets are excluded 
 - [Asset register](ASSET_CREDITS.md): file mapping, original sources, usage terms, changes made after the licence review, and remaining qualifications.
 - [Credential records](CREDENTIALS.md): official verification links and badge artwork notes.
 
-Lucide, Devicon and Octicons licence notices are included alongside their assets. The original SQL database icon is also covered by the repository’s MIT licence; other non-code assets remain excluded unless separately stated. Brand marks and credential badges remain subject to their owners’ terms.
+Lucide, Devicon, Octicons, Duke and Mermaid licence notices are included alongside their assets. LinkedIn uses unmodified official PNGs; Jira uses its official SVG. Docker and draw.io remain text links because their logo policies require permission. The original SQL database icon is also covered by the repository’s MIT licence; other non-code assets remain excluded unless separately stated. Brand marks and credential badges remain subject to their owners’ terms.
 
 The site is currently described as a personal, non-commercial portfolio. This describes its current purpose, not registered charity status or an exemption from intellectual-property rules. Revisit that wording if its purpose changes.
