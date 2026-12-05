@@ -188,10 +188,15 @@ main > section > h2,
 #experience {
     box-sizing: border-box;
     width: 100%;
-    grid-column: 1;
+    grid-column: 1 / -1;
     grid-row: 2;
     min-width: 0;
-    padding-block: 0.5rem 0.75rem;
+    margin-block-start: 1.5rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid #dce4df;
+}
+#experience > h2 {
+    margin-block: 0 1rem;
 }
 #experience > ul:last-child {
     margin-block-end: 0.5rem;
@@ -215,7 +220,7 @@ section ul.assignment-list > li + li {
 }
 .portrait {
     grid-column: 2;
-    grid-row: 1 / span 2;
+    grid-row: 1;
     width: 100%;
     max-width: 20rem;
     aspect-ratio: 4 / 5;
@@ -345,6 +350,7 @@ summary {
     -webkit-tap-highlight-color: #d6eadf;
 }
 a:focus-visible,
+button:focus-visible,
 summary:focus-visible,
 #main-content:focus-visible {
     outline: 3px solid #005fcc;
@@ -576,6 +582,7 @@ footer a:focus-visible {
     color: gray;
 }
 #workflow {
+    box-sizing: border-box;
     background-color: #f3f6f4;
     border-radius: 0.25rem;
     padding: 1rem;
@@ -697,21 +704,9 @@ main.document-content::after {
         /* Accommodate the portrait's natural height without stretching the photo. */
         align-self: stretch;
     }
-    .portrait {
-        grid-row: 1;
-    }
-    #experience {
-        grid-column: 1 / -1;
-        margin-block-start: 1.5rem;
-        padding-block: 1.5rem;
-        border-top: 1px solid #dce4df;
-    }
-    #experience > h2 {
-        margin-block: 0 1rem;
-    }
 }
 
-@media (width < 480px) {
+@media (width < 600px) {
     .profile-layout {
         grid-template-columns: minmax(0, 1fr);
         row-gap: 1.5rem;
@@ -720,7 +715,10 @@ main.document-content::after {
         grid-column: 1;
         grid-row: auto;
         justify-self: center;
-        max-width: 100%;
+        width: min(12rem, 60%);
+    }
+    #experience {
+        margin-block-start: 0;
     }
     .about-section,
     #experience {
@@ -728,34 +726,53 @@ main.document-content::after {
     }
 }
 
+/* The workflow is optional visual decoration. Its wide diagram becomes too
+   small to read on phones, so hide it instead of squeezing it or adding text. */
 @media (max-width: 768px) {
     #workflow {
         display: none;
     }
 }
-.menu-toggle,
-.hamburger {
+@media (prefers-reduced-motion: reduce) {
+    #workflow svg .edge-animation-slow,
+    #workflow svg .edge-animation-fast {
+        animation: none !important;
+    }
+}
+.menu-toggle {
     display: none;
 }
 @media (max-width: 807px) {
-    .hamburger {
+    /* Without JavaScript, keep the native links visible and usable. */
+    .section-nav.nav-enhanced .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.625rem;
+        min-height: 44px;
+        margin-inline-start: 0.5rem;
+        padding: 0.5rem;
+        font: inherit;
+        font-weight: 600;
+        color: var(--color-text);
+        background: transparent;
+        border: 0;
+        cursor: pointer;
+    }
+    .menu-icon {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        width: 28px;
-        height: 20px;
-        cursor: pointer;
-        padding: 12px 8px;
+        width: 24px;
+        height: 18px;
     }
-    .hamburger span {
-        display: block;
-        height: 3px;
+    .menu-icon span {
+        height: 2px;
         width: 100%;
-        background-color: var(--color-border);
+        background: currentColor;
         border-radius: 2px;
     }
-
-    .nav-content {
+    .section-nav.nav-enhanced .nav-content {
         box-sizing: border-box;
         display: none;
         flex-direction: column;
@@ -765,25 +782,27 @@ main.document-content::after {
         left: 0;
         width: 100%;
         max-width: none;
-        background-color: var(--color-background);
+        max-height: calc(100dvh - 4rem);
+        overflow-y: auto;
+        background: var(--color-background);
         padding: 0.25rem 0.5rem;
         border-bottom: 1px solid var(--color-border);
     }
     .nav-content a {
-        min-height: 36px;
+        min-height: 44px;
         padding-block: 0.25rem;
         border-bottom: 0;
     }
-    .menu-toggle:checked ~ .nav-content {
+    .section-nav.nav-enhanced .menu-toggle[aria-expanded="true"] ~ .nav-content {
         display: flex;
     }
-    .menu-toggle:checked ~ .hamburger span:nth-child(1) {
-        transform: translateY(8.5px) rotate(45deg);
+    .menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
     }
-    .menu-toggle:checked ~ .hamburger span:nth-child(2) {
+    .menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(2) {
         opacity: 0;
     }
-    .menu-toggle:checked ~ .hamburger span:nth-child(3) {
-        transform: translateY(-8.5px) rotate(-45deg);
+    .menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
     }
 }

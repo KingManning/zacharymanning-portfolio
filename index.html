@@ -59,9 +59,9 @@
         <link
             rel="stylesheet"
             type="text/css"
-            href="./assets/css/style.css?v=20261204-mobile-menu"
+            href="./assets/css/style.css?v=20261204-layout-fixes-v2"
         />
-        <script src="./assets/js/navigation.js?v=20261204-mobile-menu" defer></script>
+        <script src="./assets/js/navigation.js?v=20261204-layout-fixes-v2" defer></script>
     </head>
     <body>
         <a class="skip-link" href="#main-content">Skip to content</a>
@@ -110,13 +110,19 @@
             </div>
         </header>
         <nav class="section-nav" aria-label="Portfolio sections">
-            <input type="checkbox" id="menu-toggle" class="menu-toggle" />
-            <label for="menu-toggle" class="hamburger" aria-label="Toggle-navigation">
-                <span></span>
-                <span></span>
-                <span></span>
-            </label>
-            <div class="nav-content">
+            <button
+                type="button"
+                id="menu-toggle"
+                class="menu-toggle"
+                aria-expanded="false"
+                aria-controls="section-links"
+            >
+                <span class="menu-icon" aria-hidden="true"
+                    ><span></span><span></span><span></span
+                ></span>
+                <span>Menu</span>
+            </button>
+            <div class="nav-content" id="section-links">
                 <a href="#introduction">About</a>
                 <a href="#experience">Experience</a>
                 <a href="#projects">Projects</a>
@@ -128,13 +134,6 @@
         </nav>
         <main id="main-content" tabindex="-1">
             <div class="profile-layout">
-                <img
-                    class="portrait"
-                    src="./assets/images/portrait-placeholder.svg"
-                    alt=""
-                    width="320"
-                    height="400"
-                />
                 <section class="about-section" id="introduction" aria-label="About me">
                     <h2>About</h2>
                     <p>
@@ -155,6 +154,13 @@
                         >
                     </p>
                 </section>
+                <img
+                    class="portrait"
+                    src="./assets/images/portrait-placeholder.svg"
+                    alt=""
+                    width="320"
+                    height="400"
+                />
                 <section id="experience">
                     <h2>Experience</h2>
                     <h3>
@@ -200,18 +206,18 @@
                         <h4 id="food-classifier-title">Food image classifier</h4>
                         <p class="project-tools">Python · PyTorch · ResNet</p>
                         <p>
-                            A team project exploring how a smart fridge could recognise 40 food
-                            categories. My work focused on custom CNN and pretrained ResNet
-                            experiments.
+                            Could a smart fridge identify the food inside it from a photo? In this
+                            university team project, we trained image classifiers to recognise 40
+                            food categories.
                         </p>
                         <ul>
                             <li>
-                                Compared model architectures and tuned learning rate, dropout and
-                                training duration.
+                                Built and tested a neural network from scratch, then compared it
+                                with ResNet models already trained to recognise image features.
                             </li>
                             <li>
-                                Collected supermarket images and contributed to the report,
-                                examining how dataset quality affected generalisation.
+                                Collected supermarket photos, adjusted training settings and
+                                investigated why models struggled with unfamiliar images.
                             </li>
                         </ul>
                         <a href="#data-science-projects" data-expand="data-science-projects"
@@ -255,7 +261,8 @@
                                 >This portfolio</a
                             >:</strong
                         >
-                        HTML, CSS and JavaScript, deployed through GitHub and Cloudflare Pages.
+                        HTML, CSS and JavaScript, with planned deployment through GitHub and
+                        Cloudflare Pages.
                     </li>
                 </ul>
             </section>
@@ -645,8 +652,17 @@
                         <a class="technology-link" href="https://www.docker.com/">Docker®</a>
                     </li>
                     <li class="chip">
-                        <a class="technology-link technology-link--jira" href="https://www.atlassian.com/software/jira">
-                            <img src="./assets/images/tools/jira.svg" alt="" width="24" height="24" loading="lazy" />
+                        <a
+                            class="technology-link technology-link--jira"
+                            href="https://www.atlassian.com/software/jira"
+                        >
+                            <img
+                                src="./assets/images/tools/jira.svg"
+                                alt=""
+                                width="24"
+                                height="24"
+                                loading="lazy"
+                            />
                             <span>Jira</span>
                         </a>
                     </li>
@@ -697,10 +713,18 @@
                 </ul>
                 <h3>Diagramming tools</h3>
                 <ul class="technology-list" role="list">
-                    <li class="chip"><a class="technology-link" href="https://www.drawio.com/">draw.io</a></li>
+                    <li class="chip">
+                        <a class="technology-link" href="https://www.drawio.com/">draw.io</a>
+                    </li>
                     <li class="chip">
                         <a class="technology-link" href="https://mermaid.js.org/">
-                            <img src="./assets/images/tools/mermaid.svg" alt="" width="24" height="24" loading="lazy" />
+                            <img
+                                src="./assets/images/tools/mermaid.svg"
+                                alt=""
+                                width="24"
+                                height="24"
+                                loading="lazy"
+                            />
                             <span>Mermaid JS</span>
                         </a>
                     </li>
@@ -845,24 +869,10 @@
             <section class="disclaimer-panel" id="disclaimer">
                 <h2>Disclaimer</h2>
                 <p>
-                    This is a personal, non-commercial portfolio. Views expressed are my own and do
-                    not represent those of my employer or educational institution. Third-party
-                    names, logos and credential badges belong to their respective owners and do not
-                    imply endorsement.
+                    Personal, non-commercial portfolio. Views are my own, not those of my employer
+                    or university. Third-party names and artwork do not imply endorsement.
                 </p>
-                <p>
-                    If you believe anything on this site infringes your rights or breaches
-                    applicable usage terms, please
-                    <a href="https://www.linkedin.com/in/zachary-manning-64b93733a/"
-                        >contact me on LinkedIn</a
-                    >
-                    or
-                    <a href="https://github.com/KingManning/zacharymanning-portfolio/issues/new"
-                        >open a GitHub issue</a
-                    >. I’ll review the concern promptly and remove or correct the material as
-                    appropriate.
-                </p>
-                <p><a href="./asset-credits.html">Asset credits and licences</a></p>
+                <p><a href="./asset-credits.html">Asset credits, licences and corrections</a></p>
             </section>
         </main>
         <footer>
@@ -891,9 +901,18 @@
         <script type="module">
             import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs";
 
-            mermaid.initialize({
-                startOnLoad: true,
-            });
+            mermaid.initialize({ startOnLoad: false });
+            const workflowViewport = window.matchMedia("(min-width: 769px)");
+            const diagram = document.querySelector("#workflow .mermaid");
+            function renderWorkflow() {
+                // Mermaid cannot measure a display:none diagram. Wait until it is
+                // visible, including when a phone rotates or a window grows wider.
+                if (workflowViewport.matches && !diagram.dataset.processed) {
+                    mermaid.run({ nodes: [diagram] });
+                }
+            }
+            workflowViewport.addEventListener("change", renderWorkflow);
+            renderWorkflow();
         </script>
     </body>
 </html>
