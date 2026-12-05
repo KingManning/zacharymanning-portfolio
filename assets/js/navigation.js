@@ -6,6 +6,35 @@
     const sections = links.map(link => document.querySelector(link.hash));
     let scheduled = false;
 
+    function closeMenu() {
+        menuToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    menuToggle.addEventListener('click', () => {
+        const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+        menuToggle.setAttribute('aria-expanded', String(!expanded));
+    });
+    nav.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+            closeMenu();
+            menuToggle.focus();
+        }
+    });
+    nav.addEventListener('focusout', event => {
+        if (!nav.contains(event.relatedTarget)) closeMenu();
+    });
+    document.addEventListener('click', event => {
+        if (!nav.contains(event.target)) closeMenu();
+    });
+    const mobileMenu = window.matchMedia('(max-width: 807px)');
+    mobileMenu.addEventListener('change', () => {
+        if (mobileMenu.matches && nav.contains(document.activeElement)) menuToggle.focus();
+        if (!mobileMenu.matches && document.activeElement === menuToggle) links[0].focus();
+        closeMenu();
+    });
+    // Only collapse the links after the keyboard-operable control is ready.
+    nav.classList.add('nav-enhanced');
+
     function updateCurrentSection() {
         scheduled = false;
         const threshold = nav.getBoundingClientRect().bottom + 32;
@@ -32,6 +61,11 @@
     function expandLinkedGroup() {
         const target = document.getElementById(location.hash.slice(1));
         if (target instanceof HTMLDetailsElement) target.open = true;
+        const group = target?.closest('details');
+        if (group && !group.open) {
+            group.open = true;
+            target.scrollIntoView();
+        }
         scheduleUpdate();
     }
 
@@ -43,8 +77,14 @@
     links.forEach(link => {
         link.addEventListener('click', () => {
             // Close the dropdown before the native anchor jump; keep its sticky control visible.
-            menuToggle.checked = false;
+            closeMenu();
             updateNavOffset();
+            // Move focus out of the collapsed dropdown to the selected section.
+            if (mobileMenu.matches) {
+                const section = document.querySelector(link.hash);
+                section.setAttribute('tabindex', '-1');
+                section.focus({ preventScroll: true });
+            }
         });
     });
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
