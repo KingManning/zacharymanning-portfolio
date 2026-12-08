@@ -732,7 +732,15 @@
             </section>
             <section id="workflow">
                 <h2>How I Work</h2>
-                <pre class="mermaid">
+                <img
+                    id="workflow-fallback"
+                    src="./assets/images/workflow.svg"
+                    width="1400"
+                    height="240"
+                    alt="Business objective → gather requirements → design solution → implement solution → test and validate. If ready, deliver value; otherwise return to gathering requirements."
+                />
+                <div id="workflow-enhanced" hidden></div>
+                <template id="workflow-source">
                     ---
                     config:
                         theme: base
@@ -755,6 +763,8 @@
                             fontSize: '30px'
                     ---
                     flowchart LR
+                        accTitle: How I work
+                        accDescr: Start with a business objective, gather requirements, design and implement a solution, then test and validate. If ready, deliver value; otherwise return to gathering requirements.
                         A([Business objective])
                         B[Gather requirements]
                         C[Design solution]
@@ -783,7 +793,7 @@
                         e5@{ animation: slow }
                         e6@{ animation: slow }
                         e7@{ animation: slow }
-                </pre>
+                </template>
             </section>
             <section id="credentials">
                 <h2>Credentials</h2>
@@ -898,21 +908,6 @@
                 <address>&copy; 2026 Zachary Manning</address>
             </div>
         </footer>
-        <script type="module">
-            import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs";
-
-            mermaid.initialize({ startOnLoad: false });
-            const workflowViewport = window.matchMedia("(min-width: 769px)");
-            const diagram = document.querySelector("#workflow .mermaid");
-            function renderWorkflow() {
-                // Mermaid cannot measure a display:none diagram. Wait until it is
-                // visible, including when a phone rotates or a window grows wider.
-                if (workflowViewport.matches && !diagram.dataset.processed) {
-                    mermaid.run({ nodes: [diagram] });
-                }
-            }
-            workflowViewport.addEventListener("change", renderWorkflow);
-            renderWorkflow();
-        </script>
+        <script type="module" src="./assets/js/workflow.js"></script>
     </body>
 </html>

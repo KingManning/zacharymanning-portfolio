@@ -13,8 +13,10 @@ Personal portfolio website showcasing my professional experience, technical skil
 - **GitHub** — Version control and planned deployment integration
 
 The website uses no frontend framework, backend service or build step. Google Fonts
-serves the typefaces, and Mermaid 12.4.1 is loaded from jsDelivr at runtime for the
-optional workflow diagram. Core content and navigation do not depend on Mermaid.
+serves the typefaces, and Mermaid 12.4.1 is loaded from jsDelivr at desktop widths for
+the optional animated workflow diagram. A local SVG remains visible until rendering
+succeeds, including when JavaScript or the CDN is unavailable. Core content and
+navigation do not depend on Mermaid.
 
 ## Project Structure
 
@@ -28,7 +30,8 @@ optional workflow diagram. Core content and navigation do not depend on Mermaid.
 │   ├── images/
 │   └── js/
 │       ├── navigation.js - Progressive navigation enhancements
-│       └── theme.js      - Colour theme selection
+│       ├── theme.js      - Colour theme selection
+│       └── workflow.js   - Optional animated enhancement of the local workflow SVG
 ├── favicon.svg
 ├── .gitignore
 ├── .gitattributes
@@ -48,6 +51,15 @@ The mobile menu supports Tab, Enter, Space and Escape; without JavaScript its li
 remain visible. The optional workflow diagram is intentionally hidden on narrow screens
 because its horizontal layout becomes unreadable. Reduced-motion preferences stop
 its animated edges.
+
+Theme selection follows the system preference until a valid saved or manual choice
+exists. If browser storage is blocked or a write fails, the toggle still works and
+keeps the choice for the current page visit; persistence across reloads requires
+working storage.
+
+The workflow source is stored in `#workflow-source` in `index.html`. When changing
+the steps, also update `assets/images/workflow.svg` and its alternative text so the
+animated diagram and static fallback convey the same process.
 
 ## Deployment
 

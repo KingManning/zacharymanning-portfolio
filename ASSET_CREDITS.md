@@ -48,7 +48,7 @@ The unchanged `Jira_icon.svg` comes from Atlassian's [official Jira app ZIP](htt
 
 The unchanged pink icon is `docs/public/favicon.svg` in the official Mermaid repository at commit `112fcaa8eac6b8656c30cd71ecbf090d65484bf0`, distributed under its MIT licence. Copyright (c) 2014–2022 Knut Sveidqvist. This identifies the open-source Mermaid diagramming project, not Mermaid Chart. MIT copyright permission is not a blanket trademark licence; no separate logo restriction was found in the reviewed repository.
 
-The workflow diagram also loads Mermaid **12.4.1** from jsDelivr. The version is pinned to make this record reproducible. Its MIT notice is linked below; the CDN-served distribution and dependency notices remain with the upstream package. No Mermaid JavaScript bundle is redistributed in this checkout.
+The animated workflow diagram loads Mermaid **12.4.1** from jsDelivr at desktop widths. The original local drawing `assets/images/workflow.svg` provides a static fallback if JavaScript, the CDN or rendering is unavailable. The version is pinned to make this record reproducible. Its MIT notice is linked below; the CDN-served distribution and dependency notices remain with the upstream package. No Mermaid JavaScript bundle is redistributed in this checkout.
 
 [Pinned icon source](https://github.com/mermaid-js/mermaid/blob/112fcaa8eac6b8656c30cd71ecbf090d65484bf0/docs/public/favicon.svg) · [Bundled MIT licence](./assets/images/tools/mermaid-LICENSE) · [Runtime licence](https://cdn.jsdelivr.net/npm/mermaid@12.4.1/LICENSE)
 
