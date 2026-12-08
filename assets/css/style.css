@@ -672,13 +672,13 @@ main.document-content::after {
         left: 1rem;
         padding-right: 0.75rem;
         border-right: 1px solid var(--color-border);
-        background-image: url("../images/computing-motifs.svg?v=20261123-formulas-v2");
+        background-image: url("../images/computing-motifs.svg?v=20261208-binary-xor-v8");
     }
     main::after {
         right: 1rem;
         padding-left: 0.75rem;
         border-left: 1px solid var(--color-border);
-        background-image: url("../images/ai-motifs.svg?v=20261123-formulas-v2");
+        background-image: url("../images/ai-motifs.svg?v=20261208-chain-rule-v5");
     }
 }
 #outside-work {
