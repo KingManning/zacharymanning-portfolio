@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="240" viewBox="0 0 1400 240" role="img" aria-labelledby="title description">
+  <title id="title">How I work</title>
+  <desc id="description">Business objective, gather requirements, design solution, implement solution, test and validate. If ready, deliver value; otherwise return to gathering requirements.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#000080"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#000080" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)">
+    <path d="M160 100H195"/>
+    <path d="M375 100H410"/>
+    <path d="M570 100H605"/>
+    <path d="M780 100H815"/>
+    <path d="M980 100H1015"/>
+    <path d="M1135 100H1200"/>
+    <path d="M1075 160V200H285V155"/>
+  </g>
+  <g fill="#fff" stroke="#000080" stroke-width="1.5">
+    <rect x="10" y="60" width="150" height="80" rx="40"/>
+    <path d="M205 45H375V140Q330 120 290 145T205 140Z"/>
+    <path d="M200 50H370V145Q325 125 285 150T200 145Z"/>
+    <path d="M195 55H365V150Q320 130 280 155T195 150Z"/>
+    <path d="M430 55H550L570 100 550 145H430L410 100Z"/>
+    <path d="M605 55H780V145H605Z M613 55V145 M772 55V145"/>
+    <rect x="815" y="40" width="165" height="120"/>
+    <path d="M1075 40 1135 100 1075 160 1015 100Z"/>
+    <rect x="1200" y="60" width="180" height="80" rx="40"/>
+  </g>
+  <g font-family="monospace" font-size="20" text-anchor="middle" fill="#000">
+    <text x="85" y="92"><tspan x="85">Business</tspan><tspan x="85" dy="27">objective</tspan></text>
+    <text x="280" y="87"><tspan x="280">Gather</tspan><tspan x="280" dy="27">requirements</tspan></text>
+    <text x="490" y="92"><tspan x="490">Design</tspan><tspan x="490" dy="27">solution</tspan></text>
+    <text x="692.5" y="92"><tspan x="692.5">Implement</tspan><tspan x="692.5" dy="27">solution</tspan></text>
+    <text x="897.5" y="78"><tspan x="897.5">Test and</tspan><tspan x="897.5" dy="27">validate</tspan></text>
+    <text x="1075" y="107">Ready?</text>
+    <text x="1290" y="92"><tspan x="1290">Deliver</tspan><tspan x="1290" dy="27">value</tspan></text>
+    <text x="1168" y="88">Yes</text>
+    <text x="680" y="224">No</text>
+  </g>
+</svg>
