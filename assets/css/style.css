@@ -1,6 +1,8 @@
 :root {
     color-scheme: light;
     --color-background: #fff;
+    --color-decoration-background: #f1f3f5;
+    --color-decoration-border: #d8dee3;
     --color-card-background: #fff;
     --color-panel-background: #f3f6f4;
     --color-header-background: #fff;
@@ -26,7 +28,9 @@
 }
 :root[data-theme="dark"] {
     color-scheme: dark;
-    --color-background: #242424;
+    --color-background: #181a1b;
+    --color-decoration-background: #25282b;
+    --color-decoration-border: #353b40;
     --color-card-background: #383838;
     --color-panel-background: #383838;
     --color-header-background: #000;
@@ -655,6 +659,16 @@ main.document-content::after {
         --content-width: min(56rem, calc(100% - 18rem));
         --artwork-gap: clamp(1rem, 2vw, 3rem);
     }
+    main:not(.document-content) {
+        /* Extend the central surface beyond the text, up to the artwork dividers. */
+        background-color: var(--color-decoration-background);
+        background-image: linear-gradient(var(--color-background), var(--color-background));
+        background-size: calc(var(--content-width) + 2 * var(--artwork-gap)) 100%;
+        background-position: center;
+        background-repeat: no-repeat;
+        margin-block-end: 0;
+        padding-block-end: 25px;
+    }
     main::before,
     main::after {
         display: block;
@@ -671,13 +685,13 @@ main.document-content::after {
     main::before {
         left: 1rem;
         padding-right: 0.75rem;
-        border-right: 1px solid var(--color-border);
+        border-right: 1px solid var(--color-decoration-border);
         background-image: url("../images/computing-motifs.svg?v=20261208-binary-xor-v8");
     }
     main::after {
         right: 1rem;
         padding-left: 0.75rem;
-        border-left: 1px solid var(--color-border);
+        border-left: 1px solid var(--color-decoration-border);
         background-image: url("../images/ai-motifs.svg?v=20261208-chain-rule-v5");
     }
 }
@@ -719,6 +733,9 @@ main.document-content::after {
 }
 
 @media print {
+    main:not(.document-content) {
+        background: none;
+    }
     main {
         --content-width: min(56rem, calc(100% - 2rem));
     }
