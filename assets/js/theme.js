@@ -1,9 +1,19 @@
 const systemPreference = window.matchMedia("(prefers-color-scheme: dark)");
 
-function getTheme() {
-    const savedTheme = localStorage.getItem("theme");
+function readSavedTheme() {
+    try {
+        const savedTheme = localStorage.getItem("theme");
+        return savedTheme === "light" || savedTheme === "dark" ? savedTheme : null;
+    } catch {
+        // Storage may be unavailable; the theme still works for this page visit.
+        return null;
+    }
+}
 
-    return savedTheme || (systemPreference.matches ? "dark" : "light");
+let selectedTheme = readSavedTheme();
+
+function getTheme() {
+    return selectedTheme || (systemPreference.matches ? "dark" : "light");
 }
 
 function applyTheme(theme) {
@@ -11,8 +21,13 @@ function applyTheme(theme) {
 }
 
 function setTheme(theme) {
-    localStorage.setItem("theme", theme);
+    selectedTheme = theme;
     applyTheme(theme);
+    try {
+        localStorage.setItem("theme", theme);
+    } catch {
+        // Keep the in-memory selection even when it cannot be persisted.
+    }
 }
 
 function toggleTheme() {
@@ -22,7 +37,7 @@ function toggleTheme() {
 }
 
 systemPreference.addEventListener("change", () => {
-    if (!localStorage.getItem("theme")) {
+    if (!selectedTheme) {
         applyTheme(getTheme());
     }
 });
